@@ -105,7 +105,7 @@
     {
       "id": "brownfield-demo",
       "displayName": "Brownfield Demo",
-      "description": "Lightweight template, engineering standards, release notes, and pipelines for the SpecX + WorkX brownfield development demo.",
+      "description": "Lightweight feature spec template, engineering standards, and pipelines for the SpecX + WorkX brownfield development demo.",
       "order": 4,
       "status": "active"
     }

@@ -17,7 +17,7 @@
     },
     {
       "key": "update-release-notes",
-      "name": "Update Product Release Notes"
+      "name": "Update Release Notes in SpecX"
     }
   ]
 }

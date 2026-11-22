@@ -2,10 +2,10 @@
 
 ## Overview <!-- key: overview -->
 
-Every feature shipped in PulseBoard must satisfy the backend, documentation, frontend, and testing standards below. Implementation runs must explicitly record how each `STD-*` rule was verified.
+Every feature shipped in this codebase must satisfy the backend, API documentation, frontend, and testing standards below. Implementation runs must explicitly record how each `STD-*` rule was verified.
 
 > [!IMPORTANT]
-> Any new or modified API endpoint, query filter, or payload field requires updating the `API Reference` document in SpecX during the same delivery run (`STD-API-DOCS`).
+> Any new or modified API endpoint, query filter, or payload field requires updating `docs/API.md` in the repository during the same delivery run (`STD-API-DOCS`).
 
 ## 1. STD-REST - RESTful Resource Design <!-- key: std-rest -->
 
@@ -26,11 +26,11 @@ Keep wire responses uniform across all endpoints:
 - **Success (`200` / `201`):** Wrap payloads in `{ "data": <payload> }` (`204 No Content` returns an empty body).
 - **Error (`400` / `404`):** Return `{ "error": { "code": "<UPPER_SNAKE_CODE>", "message": "<human-readable message>" } }` (`VALIDATION_ERROR` for invalid input, `NOT_FOUND` for missing resources).
 
-## 3. STD-API-DOCS - Living API Reference Sync <!-- key: std-api-docs -->
+## 3. STD-API-DOCS - Repository API Documentation Sync <!-- key: std-api-docs -->
 
-Keep API documentation synchronized with code:
+Keep repository API documentation synchronized with code:
 
-- Whenever an `/api/*` endpoint, sub-resource, query parameter, or request/response attribute is added or changed, update the **`API Reference`** document in SpecX with the method, path, parameters/body, and status codes before finishing delivery.
+- Whenever an `/api/*` endpoint, sub-resource, query parameter, or request/response attribute is added or changed, update **`docs/API.md`** in the git repository with the HTTP method, path, parameters/request body, and response status codes before finishing delivery.
 
 ## 4. STD-BACKEND-LAYER - Thin Routes & SQLite Repository <!-- key: std-backend-layer -->
 

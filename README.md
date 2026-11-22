@@ -70,3 +70,4 @@ CSP `frame-ancestors` ships in `public/_headers` (copied to `dist/`).
 - [docs/setup.md](docs/setup.md) — architecture constraints
 - [docs/styles.md](docs/styles.md) — UI shell
 - [docs/embed.md](docs/embed.md) — iframe src, Import contract, origins
+- [docs/brownfield-demo-guide.md](docs/brownfield-demo-guide.md) — SpecX + WorkX brownfield demo script & setup

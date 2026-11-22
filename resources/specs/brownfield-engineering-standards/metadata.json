@@ -2,7 +2,7 @@
   "slug": "brownfield-engineering-standards",
   "kind": "spec",
   "title": "Team Engineering Standards",
-  "summary": "RESTful API, living API documentation, SQLite repository, and React UI standards enforced across the PulseBoard brownfield codebase.",
+  "summary": "RESTful API, repository API documentation, SQLite repository, and React UI standards enforced across brownfield feature delivery.",
   "tags": [
     "domain.engineering",
     "use-case.execution",
@@ -18,7 +18,6 @@
   ],
   "license": "CC-BY-4.0",
   "relatedSlugs": [
-    "brownfield-api-reference",
     "brownfield-implement-feature"
   ]
 }

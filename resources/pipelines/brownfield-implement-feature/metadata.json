@@ -2,7 +2,7 @@
   "slug": "brownfield-implement-feature",
   "kind": "pipeline",
   "title": "Implement Feature & Update Release",
-  "summary": "Read a Feature Spec and Team Engineering Standards from SpecX, write tests, implement the change, enforce all standards, and update Product Release Notes.\n\nAgent instruction: Run Implement Feature & Update Release for my feature spec",
+  "summary": "Read a Feature Spec and Team Engineering Standards from SpecX, write tests, implement the change, enforce all standards, and update release notes in SpecX.\n\nAgent instruction: Run Implement Feature & Update Release for my feature spec",
   "tags": [
     "domain.engineering",
     "use-case.execution",
@@ -19,8 +19,6 @@
   "license": "CC-BY-4.0",
   "relatedSlugs": [
     "brownfield-feature-spec-template",
-    "brownfield-engineering-standards",
-    "brownfield-api-reference",
-    "brownfield-release-notes"
+    "brownfield-engineering-standards"
   ]
 }

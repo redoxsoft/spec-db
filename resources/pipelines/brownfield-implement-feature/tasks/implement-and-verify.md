@@ -1,6 +1,6 @@
-**Goal:** Implement the backend and frontend changes, run tests and build, enforce every `STD-*` standard (including updating `API Reference` in SpecX if any API changed), and log a Standards Verification Scorecard.
+**Goal:** Implement the backend and frontend changes, run tests and build, enforce every `STD-*` standard (including updating `docs/API.md` if any API changed), and log a Standards Verification Scorecard.
 
-**Scope:** Update `server/` and `src/`, verify `npm test` + `npm run build`, and sync `API Reference` in SpecX when applicable.
+**Scope:** Update `server/`, `src/`, and `docs/API.md` when applicable, then verify `npm test` + `npm run build`.
 
 **Instructions:**
 
@@ -9,8 +9,8 @@
 2. **Implement Frontend (`STD-FRONTEND-ARCH`, `STD-FRONTEND-UX`):**
    - Add typed methods to `TaskApiClient` (`src/api/taskApi.ts`) — never call `fetch()` inside components.
    - Build or update small components in `src/components/` with `aria-label`, kebab-case `data-testid`, in-flight disabled guards, and `ErrorBanner` error handling.
-3. **Run Automated Verification (`STD-TESTING`):**
+3. **Enforce Repository API Docs (`STD-API-DOCS`):**
+   - If any `/api/*` endpoint, sub-resource, query parameter, or request/response field was added or modified, update **`docs/API.md`** in the repository with the method, path, parameters/body, and response status codes.
+4. **Run Automated Verification (`STD-TESTING`):**
    - Run `npm test` and `npm run build`, fixing any issues until both exit `0`.
-4. **Enforce Living API Docs (`STD-API-DOCS`):**
-   - If any `/api/*` endpoint, sub-resource, query parameter, or request/response field was added or modified, read **`API Reference`** in SpecX (`document_list` -> `document_read`) and update it via `document_update` with the new/updated REST contract.
-5. **Output Standards Verification Scorecard:** Log a clear bullet list showing each `STD-*` rule (`STD-REST`, `STD-ENVELOPE`, `STD-API-DOCS`, `STD-BACKEND-LAYER`, `STD-FRONTEND-ARCH`, `STD-FRONTEND-UX`, `STD-TESTING`) and the exact file, endpoint, test count, or SpecX section that proves it was followed.
+5. **Output Standards Verification Scorecard:** Log a clear bullet list showing each `STD-*` rule (`STD-REST`, `STD-ENVELOPE`, `STD-API-DOCS`, `STD-BACKEND-LAYER`, `STD-FRONTEND-ARCH`, `STD-FRONTEND-UX`, `STD-TESTING`) and the exact file, endpoint, `docs/API.md` update, or passing test count that proves it was followed.
