@@ -98,6 +98,16 @@
       "parentId": "use-case",
       "order": 7,
       "status": "active"
+    },
+    {
+      "id": "brownfield-demo",
+      "displayName": "Brownfield Demo",
+      "description": "Lightweight resources for the brownfield feature development demo.",
+      "applicableKinds": ["spec", "template", "pipeline"],
+      "ui": "facet",
+      "parentId": "use-case",
+      "order": 8,
+      "status": "active"
     }
   ]
 }

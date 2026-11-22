@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1",
+  "guidance": "Write a concise, easy-to-read feature specification for an existing codebase. Keep every section short, reflect the user's confirmed answers directly, and write clear pass/fail acceptance criteria.",
+  "outline": [
+    {
+      "key": "feature_overview",
+      "title": "Feature Overview",
+      "guidance": "High-level summary of what is being added to the existing product.",
+      "cardinality": { "min": 1, "max": 1 },
+      "children": [
+        {
+          "key": "goal_and_value",
+          "title": "Goal & User Value",
+          "guidance": "Explain in 2–3 sentences what the feature does and why users need it.",
+          "cardinality": { "min": 1, "max": 1 }
+        },
+        {
+          "key": "existing_touchpoints",
+          "title": "Existing App Touchpoints",
+          "guidance": "List the existing backend files/endpoints and frontend components this feature extends.",
+          "cardinality": { "min": 1, "max": 1 }
+        }
+      ]
+    },
+    {
+      "key": "clarified_decisions",
+      "title": "Clarified Decisions",
+      "guidance": "Product decisions confirmed during requirement gathering.",
+      "cardinality": { "min": 1, "max": 1 },
+      "children": [
+        {
+          "key": "scope_and_choices",
+          "title": "Scope & Confirmed Choices",
+          "guidance": "Bullet list of the questions asked, the choices confirmed by the user, and any explicit non-goals.",
+          "cardinality": { "min": 1, "max": 1 }
+        }
+      ]
+    },
+    {
+      "key": "requirements_and_acceptance",
+      "title": "Requirements & Acceptance Criteria",
+      "guidance": "Concrete capabilities to build and verify.",
+      "cardinality": { "min": 1, "max": 1 },
+      "children": [
+        {
+          "key": "requirement",
+          "title": "Requirement: {name}",
+          "guidance": "Replace {name} with a short capability name (e.g. 'Task Priority Field' or 'Priority Filter'). Include behavior details and a bullet list of testable acceptance criteria.",
+          "cardinality": { "min": 1, "max": null },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

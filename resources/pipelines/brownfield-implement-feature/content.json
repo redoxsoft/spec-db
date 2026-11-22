@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1",
+  "inputVarDefinitions": [],
+  "iteratorFields": [],
+  "steps": [
+    {
+      "key": "read-spec-and-standards",
+      "name": "Read Feature Spec & Engineering Standards"
+    },
+    {
+      "key": "write-tests",
+      "name": "Write Backend & Frontend Tests"
+    },
+    {
+      "key": "implement-and-verify",
+      "name": "Implement Code & Enforce Standards"
+    },
+    {
+      "key": "update-release-notes",
+      "name": "Update Product Release Notes"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "brownfield-feature-spec-template",
+  "kind": "template",
+  "title": "Brownfield Feature Spec Template",
+  "summary": "A concise, human-readable feature specification template for adding capabilities to an existing application.",
+  "tags": [
+    "domain.product",
+    "use-case.specification",
+    "brownfield-demo"
+  ],
+  "collection": "brownfield-demo",
+  "createdAt": "2026-11-22",
+  "updatedAt": "2026-11-22",
+  "sourceVersion": "1.0",
+  "schemaVersion": "1",
+  "authors": [
+    "Spec DB"
+  ],
+  "license": "CC-BY-4.0",
+  "relatedSlugs": [
+    "brownfield-create-feature-spec",
+    "brownfield-implement-feature"
+  ]
+}

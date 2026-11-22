@@ -101,6 +101,13 @@
       "parentId": "app-builder",
       "order": 6,
       "status": "active"
+    },
+    {
+      "id": "brownfield-demo",
+      "displayName": "Brownfield Demo",
+      "description": "Lightweight template, engineering standards, release notes, and pipelines for the SpecX + WorkX brownfield development demo.",
+      "order": 4,
+      "status": "active"
     }
   ]
 }

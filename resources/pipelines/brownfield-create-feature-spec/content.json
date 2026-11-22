@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1",
+  "inputVarDefinitions": [],
+  "iteratorFields": [],
+  "steps": [
+    {
+      "key": "clarify-feature",
+      "name": "Inspect App & Ask Clarifying Questions"
+    },
+    {
+      "key": "draft-feature-spec",
+      "name": "Create Feature Spec in SpecX"
+    }
+  ]
+}

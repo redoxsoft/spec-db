@@ -1,0 +1,24 @@
+{
+  "slug": "brownfield-create-feature-spec",
+  "kind": "pipeline",
+  "title": "Create Feature Spec",
+  "summary": "Inspect an existing codebase, ask 2–3 quick clarifying questions, and write a clean Feature Spec in SpecX.\n\nAgent instruction: Run my feature idea through Create Feature Spec",
+  "tags": [
+    "domain.product",
+    "use-case.specification",
+    "brownfield-demo"
+  ],
+  "collection": "brownfield-demo",
+  "createdAt": "2026-11-22",
+  "updatedAt": "2026-11-22",
+  "sourceVersion": "1.0",
+  "schemaVersion": "1",
+  "authors": [
+    "Spec DB"
+  ],
+  "license": "CC-BY-4.0",
+  "relatedSlugs": [
+    "brownfield-feature-spec-template",
+    "brownfield-implement-feature"
+  ]
+}
