@@ -1,8 +1,8 @@
 {
   "slug": "brownfield-feature-spec-template",
   "kind": "template",
-  "title": "Brownfield Feature Spec Template",
-  "summary": "A concise, human-readable feature specification template for adding capabilities to an existing application.",
+  "title": "Feature Spec",
+  "summary": "A familiar, lightweight feature spec: overview, user stories with numbered Given/When/Then acceptance criteria, and open questions. Required and optional sections are enforced.",
   "tags": [
     "domain.product",
     "use-case.specification",
@@ -10,8 +10,8 @@
   ],
   "collection": "brownfield-demo",
   "createdAt": "2026-11-22",
-  "updatedAt": "2026-11-22",
-  "sourceVersion": "1.0",
+  "updatedAt": "2026-12-03",
+  "sourceVersion": "2.0",
   "schemaVersion": "1",
   "authors": [
     "Spec DB"

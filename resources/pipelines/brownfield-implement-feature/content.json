@@ -4,20 +4,24 @@
   "iteratorFields": [],
   "steps": [
     {
-      "key": "read-spec-and-standards",
-      "name": "Read Feature Spec & Engineering Standards"
+      "key": "plan",
+      "name": "Plan"
     },
     {
-      "key": "write-tests",
-      "name": "Write Backend & Frontend Tests"
+      "key": "write-failing-tests",
+      "name": "Write Failing Tests"
     },
     {
-      "key": "implement-and-verify",
-      "name": "Implement Code & Enforce Standards"
+      "key": "build",
+      "name": "Build"
+    },
+    {
+      "key": "check-against-playbook",
+      "name": "Check Against the Playbook"
     },
     {
       "key": "update-release-notes",
-      "name": "Update Release Notes in SpecX"
+      "name": "Update Release Notes"
     }
   ]
 }

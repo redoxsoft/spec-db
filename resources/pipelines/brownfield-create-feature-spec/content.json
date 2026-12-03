@@ -4,12 +4,16 @@
   "iteratorFields": [],
   "steps": [
     {
-      "key": "clarify-feature",
-      "name": "Inspect App & Ask Clarifying Questions"
+      "key": "map-the-gaps",
+      "name": "Map the Gaps"
     },
     {
-      "key": "draft-feature-spec",
-      "name": "Create Feature Spec in SpecX"
+      "key": "ask-about-gaps",
+      "name": "Ask About the Gaps"
+    },
+    {
+      "key": "write-and-check-spec",
+      "name": "Write and Check the Spec"
     }
   ]
 }

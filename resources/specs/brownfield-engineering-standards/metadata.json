@@ -1,8 +1,8 @@
 {
   "slug": "brownfield-engineering-standards",
   "kind": "spec",
-  "title": "Team Engineering Standards",
-  "summary": "RESTful API, repository API documentation, SQLite repository, and React UI standards enforced across brownfield feature delivery.",
+  "title": "Engineering Playbook",
+  "summary": "Short, checkable team rules for API, Backend (controller → service → repository), Frontend, and Testing. Every rule has an ID, a reason, and a Check.",
   "tags": [
     "domain.engineering",
     "use-case.execution",
@@ -10,14 +10,15 @@
   ],
   "collection": "brownfield-demo",
   "createdAt": "2026-11-22",
-  "updatedAt": "2026-11-22",
-  "sourceVersion": "1.0",
+  "updatedAt": "2026-12-03",
+  "sourceVersion": "2.0",
   "schemaVersion": "1",
   "authors": [
     "Spec DB"
   ],
   "license": "CC-BY-4.0",
   "relatedSlugs": [
-    "brownfield-implement-feature"
+    "brownfield-implement-feature",
+    "brownfield-create-feature-spec"
   ]
 }

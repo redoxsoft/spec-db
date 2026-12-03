@@ -1,8 +1,8 @@
 {
   "slug": "brownfield-implement-feature",
   "kind": "pipeline",
-  "title": "Implement Feature & Update Release",
-  "summary": "Read a Feature Spec and Team Engineering Standards from SpecX, write tests, implement the change, enforce all standards, and update release notes in SpecX.\n\nAgent instruction: Run Implement Feature & Update Release for my feature spec",
+  "title": "Build Feature",
+  "summary": "Build a Feature Spec in an existing codebase, following the Engineering Playbook: plan, write failing tests, build, check every Playbook rule, and update the release notes in SpecX.\n\nAgent instruction: Run Build Feature for my feature spec",
   "tags": [
     "domain.engineering",
     "use-case.execution",
@@ -10,8 +10,8 @@
   ],
   "collection": "brownfield-demo",
   "createdAt": "2026-11-22",
-  "updatedAt": "2026-11-22",
-  "sourceVersion": "1.0",
+  "updatedAt": "2026-12-03",
+  "sourceVersion": "2.0",
   "schemaVersion": "1",
   "authors": [
     "Spec DB"

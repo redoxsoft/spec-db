@@ -105,7 +105,7 @@
     {
       "id": "brownfield-demo",
       "displayName": "Brownfield Demo",
-      "description": "Lightweight feature spec template, engineering standards, and pipelines for the SpecX + WorkX brownfield development demo.",
+      "description": "Feature Spec template, Engineering Playbook, and two pipelines (Write Feature Spec, Build Feature) for the SpecX brownfield demo on the PulseBoard sample app.",
       "order": 4,
       "status": "active"
     }

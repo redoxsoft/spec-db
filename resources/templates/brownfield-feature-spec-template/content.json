@@ -1,55 +1,72 @@
 {
   "schemaVersion": "1",
-  "guidance": "Write a concise, easy-to-read feature specification for an existing codebase. Keep every section short, reflect the user's confirmed answers directly, and write clear pass/fail acceptance criteria.",
+  "guidance": "A short feature spec for a product team: what we're building, for whom, and how we'll know it works. Write in plain language for a product reader: no code, file paths, or implementation design. Keep each section to a few lines. Fill every required section. Add an optional section only when it holds real information. Never write TBD in a required section: put anything unresolved in Open Questions.",
   "outline": [
     {
-      "key": "feature_overview",
-      "title": "Feature Overview",
-      "guidance": "High-level summary of what is being added to the existing product.",
+      "key": "overview",
+      "title": "Overview",
+      "guidance": "What the feature is and why it matters.",
       "cardinality": { "min": 1, "max": 1 },
       "children": [
         {
-          "key": "goal_and_value",
-          "title": "Goal & User Value",
-          "guidance": "Explain in 2–3 sentences what the feature does and why users need it.",
+          "key": "summary",
+          "title": "Summary",
+          "guidance": "2–3 sentences: what changes for the user and why it's worth doing.",
           "cardinality": { "min": 1, "max": 1 }
         },
         {
-          "key": "existing_touchpoints",
-          "title": "Existing App Touchpoints",
-          "guidance": "List the existing backend files/endpoints and frontend components this feature extends.",
+          "key": "problem",
+          "title": "Problem",
+          "guidance": "Who has the problem, and what goes wrong for them today.",
           "cardinality": { "min": 1, "max": 1 }
+        },
+        {
+          "key": "out_of_scope",
+          "title": "Out of Scope",
+          "guidance": "Optional. Bullet list of things a reader might expect that this feature will not do.",
+          "cardinality": { "min": 0, "max": 1 }
         }
       ]
     },
     {
-      "key": "clarified_decisions",
-      "title": "Clarified Decisions",
-      "guidance": "Product decisions confirmed during requirement gathering.",
+      "key": "user_stories",
+      "title": "User Stories",
+      "guidance": "One section per user story, 1 to 5 stories. A story's position sets its acceptance-criteria IDs: the first story uses AC-1.x, the second AC-2.x.",
       "cardinality": { "min": 1, "max": 1 },
       "children": [
         {
-          "key": "scope_and_choices",
-          "title": "Scope & Confirmed Choices",
-          "guidance": "Bullet list of the questions asked, the choices confirmed by the user, and any explicit non-goals.",
-          "cardinality": { "min": 1, "max": 1 }
+          "key": "story",
+          "title": "Story: {name}",
+          "guidance": "Replace {name} with a short name, for example 'Delete a task'. Write the story as one sentence: 'As a <user>, I want <action>, so that <benefit>.'",
+          "cardinality": { "min": 1, "max": 5 },
+          "children": [
+            {
+              "key": "acceptance_criteria",
+              "title": "Acceptance Criteria",
+              "guidance": "At least 2 criteria, numbered AC-<story>.<n> (AC-1.1, AC-1.2, …). Write each as 'Given … When … Then …'. Each must be pass/fail testable by someone using the app.",
+              "cardinality": { "min": 1, "max": 1 }
+            },
+            {
+              "key": "ui_notes",
+              "title": "UI Notes",
+              "guidance": "Optional. Where the control lives, what it looks like, and any confirmation or feedback the user sees.",
+              "cardinality": { "min": 0, "max": 1 }
+            },
+            {
+              "key": "edge_cases",
+              "title": "Edge Cases",
+              "guidance": "Optional. Unusual situations and what should happen, for example an empty list or an item someone else already removed.",
+              "cardinality": { "min": 0, "max": 1 }
+            }
+          ]
         }
       ]
     },
     {
-      "key": "requirements_and_acceptance",
-      "title": "Requirements & Acceptance Criteria",
-      "guidance": "Concrete capabilities to build and verify.",
-      "cardinality": { "min": 1, "max": 1 },
-      "children": [
-        {
-          "key": "requirement",
-          "title": "Requirement: {name}",
-          "guidance": "Replace {name} with a short capability name (e.g. 'Task Priority Field' or 'Priority Filter'). Include behavior details and a bullet list of testable acceptance criteria.",
-          "cardinality": { "min": 1, "max": null },
-          "children": []
-        }
-      ]
+      "key": "open_questions",
+      "title": "Open Questions",
+      "guidance": "Decisions still needed before building, as a bullet list. Write 'None' when everything is decided. A spec with open questions is not ready to build.",
+      "cardinality": { "min": 1, "max": 1 }
     }
   ]
 }

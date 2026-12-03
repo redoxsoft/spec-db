@@ -1,62 +1,105 @@
-# Team Engineering Standards
+# Engineering Playbook
 
-## Overview <!-- key: overview -->
+## How to Use This Playbook <!-- key: how-to-use -->
 
-Every feature shipped in this codebase must satisfy the backend, API documentation, frontend, and testing standards below. Implementation runs must explicitly record how each `STD-*` rule was verified.
+- Rules are grouped into four sections: **1. API**, **2. Backend**, **3. Frontend**, and **4. Testing**.
+- Every rule has an ID, such as `API-3`. Pipelines point to a whole section ("follow 2. Backend") or to one rule.
+- Every rule has a **Check**. A change is done when every Check passes, or is marked n/a with a reason.
 
-> [!IMPORTANT]
-> Any new or modified API endpoint, query filter, or payload field requires updating `docs/API.md` in the repository during the same delivery run (`STD-API-DOCS`).
+## 1. API <!-- key: api -->
 
-## 1. STD-REST - RESTful Resource Design <!-- key: std-rest -->
+### API-1 · Nouns in URLs, Not Verbs <!-- key: api-1 -->
 
-Design HTTP endpoints around noun resources and standard HTTP semantics:
+**Rule:** Paths name resources: `/api/tasks`, `/api/tasks/:id`, `/api/tasks/:id/comments`. The HTTP method says what happens. Filters are query parameters, for example `DELETE /api/tasks?status=done`. Never put a verb in a path: no `/delete`, `/clear`, `/toggle`, or `/star`.
 
-- **Noun-only paths:** Use plural resource nouns (`/api/tasks`, `/api/tasks/:id`, `/api/tasks/:id/comments`). Never place action verbs in URLs (such as `/toggle`, `/star`, `/clear-completed`, or `/rename`).
-- **Query filtering:** Express collection filters via query parameters (for example, `GET /api/tasks?status=done` or `DELETE /api/tasks?status=done`).
-- **HTTP methods & status codes:**
-  - `GET` returns `200 OK`
-  - `POST` returns `201 Created` and sets the `Location` header to the new resource URI
-  - `PATCH` returns `200 OK` for partial attribute updates on a resource
-  - `DELETE` returns `204 No Content` with an empty response body
+**Why:** Anyone can guess the API without reading the code.
 
-## 2. STD-ENVELOPE - Consistent JSON Envelopes <!-- key: std-envelope -->
+**Check:** No route path in `server/controllers/` contains a verb.
 
-Keep wire responses uniform across all endpoints:
+### API-2 · Status Codes and Response Shape <!-- key: api-2 -->
 
-- **Success (`200` / `201`):** Wrap payloads in `{ "data": <payload> }` (`204 No Content` returns an empty body).
-- **Error (`400` / `404`):** Return `{ "error": { "code": "<UPPER_SNAKE_CODE>", "message": "<human-readable message>" } }` (`VALIDATION_ERROR` for invalid input, `NOT_FOUND` for missing resources).
+**Rule:**
 
-## 3. STD-API-DOCS - Repository API Documentation Sync <!-- key: std-api-docs -->
+- `GET` and `PATCH` return `200`.
+- `POST` returns `201` with a `Location` header.
+- `DELETE` returns `204` with an empty body.
+- Success bodies are `{ "data": … }`.
+- Errors are `{ "error": { "code", "message" } }`: `400 VALIDATION_ERROR` or `404 NOT_FOUND`.
 
-Keep repository API documentation synchronized with code:
+**Why:** Clients handle every endpoint the same way.
 
-- Whenever an `/api/*` endpoint, sub-resource, query parameter, or request/response attribute is added or changed, update **`docs/API.md`** in the git repository with the HTTP method, path, parameters/request body, and response status codes before finishing delivery.
+**Check:** API tests assert the status code and the body shape for every new endpoint.
 
-## 4. STD-BACKEND-LAYER - Thin Routes & SQLite Repository <!-- key: std-backend-layer -->
+### API-3 · Document Every API Change <!-- key: api-3 -->
 
-Maintain clean backend boundaries across `server/`:
+**Rule:** When an endpoint, parameter, or field is added or changed, update `docs/API.md` in the same change. Give the method, path, parameters, body, and status codes.
 
-- **Domain (`server/domain/`):** Define TypeScript types and validation functions that throw `DomainValidationError`.
-- **Repository (`server/repositories/`):** Encapsulate all `node:sqlite` SQL queries inside repository classes. Never write SQL inside Express route handlers.
-- **Routes (`server/routes/`):** Parse HTTP input, call domain validators + repository methods, and return the HTTP response.
+**Why:** Docs that lag behind the code mislead the people who use the API.
 
-## 5. STD-FRONTEND-ARCH - Modular Components & Typed API Client <!-- key: std-frontend-arch -->
+**Check:** `git diff --stat` lists `docs/API.md` whenever files in `server/controllers/` changed.
 
-Keep React 19 + TypeScript code modular and DRY:
+## 2. Backend <!-- key: backend -->
 
-- **Focused components:** Split UI into small, single-purpose components under `src/components/` rather than growing `src/App.tsx` into a monolith.
-- **Centralized API client:** Route all HTTP requests through typed methods on `TaskApiClient` (`src/api/taskApi.ts`). Never call `fetch()` directly inside React components.
+### BE-1 · Controller → Service → Repository <!-- key: be-1 -->
 
-## 6. STD-FRONTEND-UX - Accessibility, Pending Guards & Test IDs <!-- key: std-frontend-ux -->
+**Rule:** Each layer has one job, and only calls the layer below it.
 
-Keep every UI interaction accessible, resilient, and testable:
+- **Controllers** (`server/controllers/`) handle HTTP only: read the request, call a service, send the response.
+- **Services** (`server/services/`) hold validation and business rules. They signal problems by throwing `DomainValidationError` or `NotFoundError` (`server/domain/errors.ts`).
+- **Repositories** (`server/repositories/`) hold all SQL.
 
-- **Labels & test IDs:** Every interactive element (buttons, inputs, selects, tabs) must include both an accessible label (`aria-label` or `<label>`) and a descriptive kebab-case `data-testid` attribute.
-- **Pending & error feedback:** Disable mutating controls while requests are in flight to prevent double submissions, and surface failures via the dismissible `role="alert"` `ErrorBanner`.
+**Why:** Business rules live in one place and can be tested without HTTP or SQL.
 
-## 7. STD-TESTING - Full-Stack Automated Tests <!-- key: std-testing -->
+**Check:** No file in `server/controllers/` imports a repository or contains SQL. No SQL outside `server/repositories/` and `server/db/`.
 
-Every feature must pass `npm test` and `npm run build` with coverage at both layers:
+### BE-2 · Never Hard-Delete User Data <!-- key: be-2 -->
 
-1. **Backend API tests (`tests/*.api.test.ts`):** Test REST status codes (`200`/`201`/`204`/`400`/`404`), `Location` header on `POST`, and `{ data }` / `{ error }` envelopes against an isolated `:memory:` SQLite database.
-2. **Frontend UI tests (`tests/*.ui.test.tsx`):** Test user-visible behavior with `@testing-library/react` using the required `data-testid` and `aria-label` attributes.
+**Rule:** Deleting sets a `deleted_at` timestamp. Reads and lists skip deleted rows. Never run `DELETE FROM` on user data.
+
+**Why:** We must be able to audit and restore anything a user removes.
+
+**Check:** No `DELETE FROM` in `server/`. A test shows that a deleted item no longer appears in the list.
+
+## 3. Frontend <!-- key: frontend -->
+
+### FE-1 · All HTTP Through the API Client <!-- key: fe-1 -->
+
+**Rule:** Components call typed methods on `TaskApiClient` (`src/api/taskApi.ts`). Never call `fetch()` in a component.
+
+**Why:** One place handles URLs, envelopes, and errors.
+
+**Check:** No `fetch(` in `src/components/` or `src/App.tsx`.
+
+### FE-2 · Confirm Destructive Actions <!-- key: fe-2 -->
+
+**Rule:** Any delete or bulk change asks first, with the shared `ConfirmDialog` (`src/components/ConfirmDialog.tsx`). Pass `pending` while the request runs so it can't be sent twice.
+
+**Why:** One mis-click should never lose work.
+
+**Check:** Every delete handler opens `ConfirmDialog` before it calls the API.
+
+### FE-3 · Label and Tag Every Control <!-- key: fe-3 -->
+
+**Rule:** Every button, input, and select has an `aria-label` (or a `<label>`) and a kebab-case `data-testid`.
+
+**Why:** Screen readers can use it, and tests can find it.
+
+**Check:** Every control in new or changed components has both attributes.
+
+## 4. Testing <!-- key: testing -->
+
+### TEST-1 · One Test per Acceptance Criterion <!-- key: test-1 -->
+
+**Rule:** Every acceptance criterion in the feature spec has at least one test, named with its ID, for example `it('AC-1.2: clearing completed tasks keeps open ones', …)`.
+
+**Why:** Every criterion in the spec can be traced to a test.
+
+**Check:** Every AC ID in the spec appears in the `npm test` output.
+
+### TEST-2 · Test Both Layers <!-- key: test-2 -->
+
+**Rule:** Put API behavior in `tests/*.api.test.ts` (Supertest, in-memory SQLite). Put UI behavior in `tests/*.ui.test.tsx` (React Testing Library, finding elements by `data-testid` or label).
+
+**Why:** A passing API test doesn't prove the screen works, and the reverse is also true.
+
+**Check:** `npm test` and `npm run build` both pass.
