@@ -94,7 +94,7 @@
 
 **Why:** Every criterion in the spec can be traced to a test.
 
-**Check:** Every AC ID in the spec appears in the `npm test` output.
+**Check:** Every AC ID in the spec appears in a test name in `tests/`.
 
 ### TEST-2 · Test Both Layers <!-- key: test-2 -->
 

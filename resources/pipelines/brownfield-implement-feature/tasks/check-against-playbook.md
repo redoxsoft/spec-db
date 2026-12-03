@@ -7,6 +7,6 @@
 
 **Done when:** every rule passes or is marked n/a with a reason, and the tests and the build pass.
 
-**Record:**
-- One check per rule, named with its ID and title (for example `API-3 · Document Every API Change`), with the evidence: a file and line, or command output.
-- A check for `npm test` (with the test count) and one for `npm run build`.
+**Record:** a checklist, one line per rule, then one for `npm test` (with the test count) and one for `npm run build`. Use `- [x]` for passed or n/a, `- [ ]` for failed, and end each line with its evidence. For example:
+- `- [x] API-3 · Document Every API Change: docs/API.md documents both new endpoints`
+- `- [x] BE-2 · Never Hard-Delete User Data: n/a, nothing is deleted`

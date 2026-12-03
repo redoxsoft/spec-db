@@ -8,6 +8,7 @@ This repository holds the demo's catalog items, all in the `brownfield-demo` col
 | Kind | Slug | Title |
 | --- | --- | --- |
 | Template | `brownfield-feature-spec-template` | Feature Spec |
+| Template | `brownfield-release-notes-template` | Release Notes |
 | Spec | `brownfield-engineering-standards` | Engineering Playbook |
 | Pipeline | `brownfield-create-feature-spec` | Write Feature Spec |
 | Pipeline | `brownfield-implement-feature` | Build Feature |

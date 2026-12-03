@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1",
+  "guidance": "Release notes for one product. Add each release at the top of Releases, so the newest is first. Write for the team, not for the code: short bullets, no file paths. Version numbers start at v1.1.0 and raise the minor version each release (v1.1.0, v1.2.0, …).",
+  "outline": [
+    {
+      "key": "releases",
+      "title": "Releases",
+      "guidance": "One section per release, newest first.",
+      "cardinality": {
+        "min": 1,
+        "max": 1
+      },
+      "children": [
+        {
+          "key": "release",
+          "title": "Release {version}: {feature}",
+          "guidance": "For example 'Release v1.1.0: Delete Tasks'.",
+          "cardinality": {
+            "min": 1,
+            "max": null
+          },
+          "children": [
+            {
+              "key": "what_shipped",
+              "title": "What Shipped",
+              "guidance": "2–3 bullets a user would understand. End with the title of the feature spec that was built.",
+              "cardinality": {
+                "min": 1,
+                "max": 1
+              }
+            },
+            {
+              "key": "api_changes",
+              "title": "API Changes",
+              "guidance": "Optional. Each new or changed endpoint, written as in docs/API.md: method, path, status codes.",
+              "cardinality": {
+                "min": 0,
+                "max": 1
+              }
+            },
+            {
+              "key": "checks",
+              "title": "Checks",
+              "guidance": "Bullets: the Engineering Playbook result (for example '10 rules: 9 passed, 1 n/a'), the npm test count, and the build result.",
+              "cardinality": {
+                "min": 1,
+                "max": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

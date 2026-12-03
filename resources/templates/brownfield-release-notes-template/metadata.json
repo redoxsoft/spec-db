@@ -1,0 +1,23 @@
+{
+  "slug": "brownfield-release-notes-template",
+  "kind": "template",
+  "title": "Release Notes",
+  "summary": "Release notes for a product, newest first. Each release has What Shipped, optional API Changes, and Checks.",
+  "tags": [
+    "domain.engineering",
+    "use-case.execution",
+    "brownfield-demo"
+  ],
+  "collection": "brownfield-demo",
+  "createdAt": "2026-12-03",
+  "updatedAt": "2026-12-03",
+  "sourceVersion": "1.0",
+  "schemaVersion": "1",
+  "authors": [
+    "Spec DB"
+  ],
+  "license": "CC-BY-4.0",
+  "relatedSlugs": [
+    "brownfield-implement-feature"
+  ]
+}

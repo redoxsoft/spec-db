@@ -11,7 +11,7 @@
   "collection": "brownfield-demo",
   "createdAt": "2026-11-22",
   "updatedAt": "2026-12-03",
-  "sourceVersion": "2.0",
+  "sourceVersion": "2.1",
   "schemaVersion": "1",
   "authors": [
     "Spec DB"

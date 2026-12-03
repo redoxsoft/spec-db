@@ -87,7 +87,33 @@ There are 4 sections and 10 rules. Each rule is its own sub-section, so a pipeli
 - Removed the `STD-*` labels from `README.md` and `docs/API.md`.
 - Rewrote `DEMO_GUIDE.md`. `spec-db/docs/brownfield-demo-guide.md` is now a pointer to it.
 
-## 4. Verified in the platform code
+### Template: `Release Notes` (`brownfield-release-notes-template`)
+
+```text
+Releases                         R
+└─ Release {version}: {feature}  R, repeatable, newest first
+   ├─ What Shipped               R
+   ├─ API Changes                O
+   └─ Checks                     R   Playbook result, test count, build
+```
+
+The release-notes step now only says "create from the template and follow its guidance". The format lives in one place.
+
+## 4. Rehearsal 1 (2026-12-03) and what changed
+
+A Sonnet sub-agent ran both pipelines end to end in the Demo v2 workspace. Write Feature Spec took about 1.5 min and Build Feature about 3.3 min, with no SpecX tool errors. The result: 26/26 tests, 10/10 rules. Step 4 caught a missed `docs/API.md` update (API-3) and fixed it.
+
+| Finding | Fix (kept small) |
+| --- | --- |
+| The spec said deletes are "permanent" and called soft-delete out of scope, which contradicts BE-2. Build asked the user. | Template guidance: describe only what users see and do; the Playbook decides how it's built. The Plan step now says: spec decides what users see, Playbook decides how; ask only if users would notice. |
+| Release notes came out as one flat bullet list. | New Release Notes template; the step shrank to two lines. |
+| "At most 5 questions" clashed with yes/no asks for each optional section. | One closing yes/no line for optional sections, outside the 5. |
+| TEST-1's Check relied on `npm test` output listing test names, which it doesn't by default. | The Check now looks for the AC ID in a test name in `tests/`. |
+| Acceptance criteria were numbered twice ("1. AC-1.1"). | AC guidance says to use a bullet list. |
+| Build Feature's Plan saved run-context keys nothing read. | Removed. |
+| Checks were recorded as prose. `task_run_record` takes only Markdown text or a file; it has no structured checks. | Checks are recorded as a Markdown checklist (`- [x]` passed, `- [ ]` failed, with evidence). The run view renders these as ✓ and ✗ (spec-edit-fe, alongside GFM tables). |
+
+## 5. Verified in the platform code
 
 - **Imported templates are strict.** Spec DB import gives the root, and every section that has children, `strict` (`spec-edit-be/src/templates/outline.ts`). Leaf sections are freeform.
 - **Structure is enforced.** SpecX refuses:
@@ -98,10 +124,10 @@ There are 4 sections and 10 rules. Each rule is its own sub-section, so a pipeli
   The error is `TEMPLATE_OUTLINE_CARDINALITY_BELOW_MIN`, in `spec-edit-be/src/templates/spec-template.ts`.
 - **Some gaps aren't enforced.** A missing top-level required section is *reported*, not rejected, and empty content is allowed. The Step 3 ready checks cover this. Say it honestly in the demo: "the platform enforces structure; the pipeline enforces completeness."
 
-## 5. Still to check in a rehearsal
+## 6. Still to check in a rehearsal
 
 1. **Deleting a required section in the editor UI shows a clear error.** The backend refuses it; the UI message hasn't been seen yet.
 2. **"Add a Technical Design section" is refused at the top level.** Leaf sections are freeform, so the agent could put it *under* a leaf instead. If it does, skip that add-on.
 3. **Per-rule checks are easy to read in the run view.**
-4. **Run time of Build Feature with prompt A.** If it takes more than about 4 minutes, have a finished run ready to show while the live one runs.
+4. **Run time:** rehearsal 1 measured about 3.3 min of agent time for Build Feature. Check it again with the presenter's own agent and model.
 5. **`npm run reset:demo` resets to `origin/main`.** Push the new baseline before the first rehearsal, or the reset brings back v1.

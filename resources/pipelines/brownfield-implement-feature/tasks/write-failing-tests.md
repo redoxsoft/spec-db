@@ -7,4 +7,4 @@
 
 **Done when:** every AC ID in the plan has a test, and the new tests fail.
 
-**Record:** the test names, and the `npm test` run as a check with its exit code. A failing run is expected here.
+**Record:** the test names, then one checklist line, for example `- [x] New tests fail before the build (16 of 26 failed)`.

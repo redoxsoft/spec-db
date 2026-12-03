@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1",
-  "guidance": "A short feature spec for a product team: what we're building, for whom, and how we'll know it works. Write in plain language for a product reader: no code, file paths, or implementation design. Keep each section to a few lines. Fill every required section. Add an optional section only when it holds real information. Never write TBD in a required section: put anything unresolved in Open Questions.",
+  "guidance": "A short feature spec for a product team: what we're building, for whom, and how we'll know it works. Describe only what users see and do, in plain language. Never decide how it's built or stored: the Engineering Playbook decides that. Keep each section to a few lines. Fill every required section. Add an optional section only when it holds real information. Never write TBD in a required section: put anything unresolved in Open Questions.",
   "outline": [
     {
       "key": "overview",
@@ -43,7 +43,7 @@
             {
               "key": "acceptance_criteria",
               "title": "Acceptance Criteria",
-              "guidance": "At least 2 criteria, numbered AC-<story>.<n> (AC-1.1, AC-1.2, …). Write each as 'Given … When … Then …'. Each must be pass/fail testable by someone using the app.",
+              "guidance": "A bullet list of at least 2 criteria, each starting with its ID AC-<story>.<n> (AC-1.1, AC-1.2, …). Write each as 'Given … When … Then …'. Each must be pass/fail testable by someone using the app.",
               "cardinality": { "min": 1, "max": 1 }
             },
             {
