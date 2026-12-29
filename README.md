@@ -1,6 +1,6 @@
 # Spec DB
 
-Public catalog of SpecX specs/templates and WorkX pipelines. Static Vite + React app; catalog content is git-backed under `resources/` and `tags/`.
+Public catalog of SpecX specs, templates and pipelines. Static Vite + React app; catalog content is git-backed under `resources/` and `tags/`.
 
 **Licenses:** [MIT](LICENSE) (code) · [CC BY 4.0](LICENSE-CONTENT) (catalog under `resources/` / `tags/`)
 
@@ -50,9 +50,9 @@ Search uses Pagefind over generated resource text. `npm run dev` indexes into `p
 ## Import & embed
 
 - **Embed** (`?embed=true`): Import sends `postMessage` `{ type: 'spec-db:import:requested', kind, slug }` to the parent.
-- **Standalone**: Import opens SpecX/WorkX import URL with `kind` + `slug` only. Hosts fetch packages from `{base}/generated/packages/{kind}/{slug}.json`.
+- **Standalone**: Import opens the SpecX import URL with `kind` + `slug` only. Hosts fetch packages from `{base}/generated/packages/{kind}/{slug}.json`.
 - **Packages:** templates, specs, and pipelines under `/generated/packages/{kind}/{slug}.json` (samples: `agile-sdlc-work-item-template`, `agile-sdlc-code-review-guide`, `agile-sdlc-implement`).
-- **Host mock:** with the dev server running, open [/host-mock.html](http://localhost:7876/host-mock.html) (WorkX / SpecX `kinds=` presets).
+- **Host mock:** with the dev server running, open [/host-mock.html](http://localhost:7876/host-mock.html) (`kinds=` presets).
 - Details: [docs/embed.md](docs/embed.md). Env knobs: [.env.example](.env.example).
 
 ## CI & deploy

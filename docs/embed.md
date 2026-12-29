@@ -1,18 +1,18 @@
 # Embedding Spec DB (hosts)
 
-Spec DB is a static SPA on its own origin (e.g. `https://specdb.redoxsoft.com`). SpecX / WorkX embed it in a **fixed-height iframe**; Spec DB scrolls internally.
+Spec DB is a static SPA on its own origin (e.g. `https://specdb.redoxsoft.com`). SpecX embeds it in a **fixed-height iframe**; Spec DB scrolls internally.
 
 ## iframe `src` examples
 
 | Host | Example `src` |
 |------|----------------|
-| WorkX (pipelines only) | `https://specdb.example/?embed=true&kinds=pipeline` |
-| SpecX (specs + templates) | `https://specdb.example/?embed=true&kinds=spec,template` |
+| SpecX | `https://specdb.example/?embed=true&kinds=spec,template,pipeline` |
+| Pipelines only | `https://specdb.example/?embed=true&kinds=pipeline` |
 | Unscoped embed | `https://specdb.example/?embed=true` |
 
 Local mock (dev server or preview):
 
-- WorkX-style: [http://localhost:7876/host-mock.html](http://localhost:7876/host-mock.html) (default preset)
+- Pipelines only: [http://localhost:7876/host-mock.html](http://localhost:7876/host-mock.html) (default preset)
 - Or open `/?embed=true&kinds=pipeline` directly
 
 `kinds` is a **host allowlist** (comma-separated). It is distinct from the user browse filter `kind`.
@@ -54,7 +54,7 @@ Rules:
 
 - `items.length >= 1`; order is the import order.
 - `batchId` is Spec DB–generated; hosts echo it in progress/completed.
-- Host kind allowlist still wins (WorkX: `pipeline`; SpecX: `spec` \| `template`).
+- Host kind allowlist still wins (`kinds` in the embed address).
 - Batch multi-select is **embed-only**. Standalone keeps detail-modal / deep-link **single** import (`kind` + `slug`).
 
 ### Spec DB → host: collection pack (embed-only)
@@ -119,7 +119,7 @@ Do not put host resource ids (pipeline id, document id) in these messages. Spec 
 3. For `import:requested` and `batch-requested`, call the host backend **one item at a time** with `{ kind, slug }` (never a client-supplied content URL). For `collection-requested`, call each backend’s **collection** API once — not per-item folder create.
 4. Backend builds the package URL from a trusted Spec DB base env, e.g.  
    `{SPEC_DB_BASE_URL}/generated/packages/{kind}/{slug}.json`, then fetches, validates, maps, and creates.
-5. Continue auth / workspace / create inside SpecX or WorkX.
+5. Continue auth / workspace / create inside SpecX.
 6. Optionally `postMessage` progress/completed back to the Spec DB iframe (`event.source`).
 
 Spec DB does **not** send full document bodies over `postMessage`. Hosts must not fetch arbitrary client-supplied URLs.
@@ -161,8 +161,7 @@ JSON Schema mirrors: [`schemas/template-package.schema.json`](../schemas/templat
 
 Without `embed=true`, Import opens a host deep link in a new tab (single item only):
 
-- Specs / templates → `VITE_SPECX_IMPORT_BASE` (default `https://specx.redoxsoft.com/import`)
-- Pipelines → `VITE_WORKX_IMPORT_BASE` (default `https://workx.redoxsoft.com/import`)
+- Every kind → `VITE_SPECX_IMPORT_BASE` (default `https://specx.redoxsoft.com/import`)
 
 Query params: `kind`, `slug` only. No multi-slug batch deep link, and no `/import?collection=` pack deep link. The collection pack button exists only inside an embed.
 

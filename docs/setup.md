@@ -103,7 +103,7 @@ parent.postMessage(
 )
 
 // standalone (single item only)
-window.open(hostImportUrl, '_blank') // SpecX/WorkX base + kind, slug
+window.open(hostImportUrl, '_blank') // SpecX base + kind, slug
 ```
 
 Local host stand-in: `public/host-mock.html` → `/host-mock.html` (logs single + batch). Spec DB does not implement auth or workspace pickers, and does not yet listen for host progress/completed.

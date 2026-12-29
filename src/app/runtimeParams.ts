@@ -64,7 +64,7 @@ export function nextKindsPreset(current: KindsPreset): KindsPreset {
 }
 
 export function kindsPresetLabel(preset: KindsPreset): string {
-  if (preset === 'pipeline') return 'Kinds: Pipelines (WorkX)'
-  if (preset === 'spec-template') return 'Kinds: Specs + Templates (SpecX)'
+  if (preset === 'pipeline') return 'Kinds: Pipelines'
+  if (preset === 'spec-template') return 'Kinds: Specs + Templates'
   return 'Kinds: All'
 }

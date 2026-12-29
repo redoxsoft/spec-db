@@ -26,8 +26,7 @@ export function DemoBar({
         />
         <span>
           <strong>Prototype Mode:</strong> Toggle embed and host{' '}
-          <code className="text-indigo-200">kinds=</code> scope (WorkX /
-          SpecX).
+          <code className="text-indigo-200">kinds=</code> scope.
         </span>
       </div>
       <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">

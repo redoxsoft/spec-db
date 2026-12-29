@@ -51,7 +51,7 @@ type CatalogMainProps = {
 function catalogSubtitle(allowedKinds: ResourceKind[]): string {
   if (allowedKinds.length === 1) {
     if (allowedKinds[0] === 'pipeline') {
-      return 'Browse automated pipelines ready to import into WorkX.'
+      return 'Browse automated pipelines ready to import into SpecX.'
     }
     if (allowedKinds[0] === 'spec') {
       return 'Browse verified specs ready to import into SpecX.'

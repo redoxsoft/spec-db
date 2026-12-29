@@ -10,11 +10,8 @@ export const IMPORT_BATCH_COMPLETED_TYPE =
 export const IMPORT_COLLECTION_REQUESTED_TYPE =
   'spec-db:import:collection-requested' as const
 
-/** Default SpecX standalone `/import` base (templates + specs). */
+/** Default SpecX standalone `/import` base, for every kind. */
 export const DEFAULT_SPECX_IMPORT_BASE = 'https://specx.redoxsoft.com/import'
-
-/** Default WorkX standalone `/import` base (pipelines). */
-export const DEFAULT_WORKX_IMPORT_BASE = 'https://workx.redoxsoft.com/import'
 
 export type SpecDbImportItem = {
   kind: ResourceKind
@@ -74,7 +71,7 @@ export type SpecDbImportBatchCompleted = {
  * postMessage targetOrigin for embed Import.
  * Prefer ancestorOrigins (embedding parent), then document.referrer.
  * Referrer alone is unreliable: in-iframe navigations can make it equal Spec DB's
- * own origin, which breaks postMessage to SpecX/WorkX.
+ * own origin, which breaks postMessage to SpecX.
  * Dev may fall back to '*'; production warns before '*' last resort.
  */
 export function resolvePostMessageTargetOrigin(): string {
@@ -110,24 +107,14 @@ export function resolvePostMessageTargetOrigin(): string {
   return '*'
 }
 
-function importBaseForKind(kind: ResourceKind): string {
-  if (kind === 'pipeline') {
-    return (
-      import.meta.env.VITE_WORKX_IMPORT_BASE?.trim() || DEFAULT_WORKX_IMPORT_BASE
-    )
-  }
-  return (
-    import.meta.env.VITE_SPECX_IMPORT_BASE?.trim() || DEFAULT_SPECX_IMPORT_BASE
-  )
-}
-
 /**
- * Standalone host import deep link.
- * SpecX for template/spec; WorkX for pipeline.
+ * Standalone SpecX import deep link.
  * Query params: `kind` + `slug` only (no contentUrl, no workspace id).
  */
 export function hostImportUrl(kind: ResourceKind, slug: string): string {
-  const url = new URL(importBaseForKind(kind))
+  const url = new URL(
+    import.meta.env.VITE_SPECX_IMPORT_BASE?.trim() || DEFAULT_SPECX_IMPORT_BASE,
+  )
   url.search = ''
   url.searchParams.set('kind', kind)
   url.searchParams.set('slug', slug)

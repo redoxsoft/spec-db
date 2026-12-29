@@ -37,7 +37,7 @@ const KIND_STYLES: Record<ResourceKind, KindStyles> = {
     bg: 'bg-kind-pipeline-50',
     border: 'border-kind-pipeline-100',
     badge: 'bg-kind-pipeline-100 text-kind-pipeline-700',
-    importTarget: 'WorkX',
+    importTarget: 'SpecX',
     label: 'Pipeline',
   },
 }
